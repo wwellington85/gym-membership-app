@@ -1,4 +1,4 @@
-const CACHE_NAME = "tbr-static-booking-dates-plans-v1";
+const CACHE_NAME = "tbr-static-auth-recovery-v1";
 
 function isStaticAsset(requestUrl, request) {
   return (
