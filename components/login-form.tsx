@@ -38,6 +38,7 @@ export function LoginForm({
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [needsConfirmation, setNeedsConfirmation] = useState(false);
 
   const sentType = searchParams.get("sent") || "";
   const showSent = sentType !== "";
@@ -82,6 +83,7 @@ export function LoginForm({
     const supabase = createClient();
     setIsLoading(true);
     setError(null);
+    setNeedsConfirmation(false);
 
     try {
       const rawIdentifier = identifier.trim().toLowerCase();
@@ -112,7 +114,11 @@ export function LoginForm({
         email: loginEmail,
         password,
       });
-      if (signInError) throw signInError;
+      if (signInError) {
+        if (signInError.code === "email_not_confirmed")
+          setNeedsConfirmation(true);
+        throw signInError;
+      }
 
       const { data: sessionRes, error: sessionErr } =
         await supabase.auth.getSession();
@@ -169,6 +175,14 @@ export function LoginForm({
 
         <CardContent>
           {googleEnabled && !staffLogin && <GoogleSignIn returnTo={returnTo} />}
+          {needsConfirmation && (
+            <p role="status" className="mb-4 text-sm">
+              Confirm your email before signing in.{" "}
+              <Link href="/auth/resend-confirmation" className="underline">
+                Send a new confirmation email
+              </Link>
+            </p>
+          )}
           <form onSubmit={handleLogin}>
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">

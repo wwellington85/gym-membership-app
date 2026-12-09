@@ -27,7 +27,9 @@ export async function GET(request: NextRequest) {
 
   // allow both next + returnTo
   const nextRaw = sp.get("next") ?? sp.get("returnTo") ?? "";
-  const next = safeReturnTo(nextRaw) || "/auth/post-login";
+  const next =
+    safeReturnTo(nextRaw) ||
+    (type === "recovery" ? "/auth/update-password" : "/auth/post-login");
 
   // Some custom Supabase templates pass the full verification URL through
   // instead of linking to it directly. Accept that and hand off safely.
@@ -77,23 +79,44 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // OTP token_hash flow (legacy)
-  if (token_hash && type) {
-    const { error } = await supabase.auth.verifyOtp({ type, token_hash });
-    if (!error) {
-      return NextResponse.redirect(new URL(next, url));
-    }
-    return NextResponse.redirect(
-      new URL(`/auth/error?error=${encodeURIComponent(error.message)}`, url),
-    );
+  // Opening an email must not consume its single-use token: email scanners
+  // follow GET links too. Verification happens only after the guest submits.
+  if (
+    token_hash &&
+    type &&
+    ["email", "signup", "recovery", "invite"].includes(type)
+  ) {
+    const verify = new URL("/auth/verify", url);
+    verify.searchParams.set("token_hash", token_hash);
+    verify.searchParams.set("type", type);
+    verify.searchParams.set("next", next);
+    return NextResponse.redirect(verify);
   }
+  return NextResponse.redirect(new URL("/auth/error", url));
+}
 
-  // Helpful debug so we can see what params actually arrived
-  const debug = encodeURIComponent(url.search || "(no query string)");
-  return NextResponse.redirect(
-    new URL(
-      `/auth/error?error=${encodeURIComponent("Missing code or token_hash/type")}&debug=${debug}`,
-      url,
-    ),
-  );
+export async function POST(request: NextRequest) {
+  const url = new URL(request.url);
+  // Only the confirmation form on this app may establish a session.
+  const origin = request.headers.get("origin");
+  // Next may normalize the request URL host (for example 127.0.0.1 to
+  // localhost). The browser's Host header still identifies the same app.
+  const host = request.headers.get("host");
+  const sameHostOrigin = host ? `${url.protocol}//${host}` : url.origin;
+  if (!origin || (origin !== url.origin && origin !== sameHostOrigin)) {
+    return new NextResponse("Invalid origin", { status: 403 });
+  }
+  const form = await request.formData();
+  const token_hash = String(form.get("token_hash") || "");
+  const type = String(form.get("type") || "") as EmailOtpType;
+  const next =
+    safeReturnTo(String(form.get("next") || "")) ||
+    (type === "recovery" ? "/auth/update-password" : "/auth/post-login");
+  if (token_hash && ["email", "signup", "recovery", "invite"].includes(type)) {
+    const supabase = await createClient();
+    const { error } = await supabase.auth.verifyOtp({ type, token_hash });
+    if (!error) return NextResponse.redirect(new URL(next, url), 303);
+  }
+  // Never echo token-bearing query strings into an error URL.
+  return NextResponse.redirect(new URL("/auth/error", url), 303);
 }

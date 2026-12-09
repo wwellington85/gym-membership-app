@@ -41,8 +41,15 @@ export function RewardsSignup() {
         <h2 className="font-semibold">Check your email</h2>
         <p className="text-sm">
           Follow the confirmation link to finish joining. If you already have an
-          account, sign in to use your existing membership.
+          account, sign in to use your existing membership. Check your spam
+          folder and use the newest confirmation email.
         </p>
+        <Link
+          href="/auth/resend-confirmation"
+          className="block text-sm underline"
+        >
+          Resend confirmation email
+        </Link>
         <Link
           href="/auth/login"
           className="inline-block rounded border px-4 py-3"
