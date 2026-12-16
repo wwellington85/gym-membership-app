@@ -47,6 +47,9 @@ export function RestaurantMenuContent({ menu }: { menu: RestaurantMenu }) {
                       ))}
                     </div>
                   </div>
+                  {!item.available && (
+                    <p className="mt-1 text-sm">Currently unavailable</p>
+                  )}
                   {item.description && (
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                       {item.description}

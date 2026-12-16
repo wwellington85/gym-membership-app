@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { requireMember } from "@/lib/access/server";
-import { meals, mealName, menuSource, restaurantMeal } from "@/lib/dining/menu";
+import { meals, mealName, restaurantMeal } from "@/lib/dining/menu";
 import { loadRestaurantMenu } from "@/lib/dining/server";
 import { RestaurantMenuContent } from "@/components/member/restaurant-menu";
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export default async function Dining({
   await requireMember();
   const q = await searchParams;
   const meal = restaurantMeal(q.meal);
-  const menu = await loadRestaurantMenu(meal);
+  const menu = loadRestaurantMenu(meal);
   return (
     <div className="space-y-5">
       <header>
@@ -44,21 +44,7 @@ export default async function Dining({
           </Link>
         ))}
       </nav>
-      {menu ? (
-        <RestaurantMenuContent menu={menu} />
-      ) : (
-        <div className="space-y-3 rounded-xl border p-4">
-          <p role="status">This menu is temporarily unavailable in the app.</p>
-          <a
-            href={menuSource(meal)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="club-text-link"
-          >
-            View the {meal} menu on our website ↗
-          </a>
-        </div>
-      )}
+      <RestaurantMenuContent menu={menu} />
       <aside className="space-y-2 border-t pt-5">
         <h2 className="font-medium">A private evening for two</h2>
         <p className="text-sm text-muted-foreground">

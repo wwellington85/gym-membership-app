@@ -10,17 +10,11 @@ The membership summary uses the same highest-current-product selection as the pr
 
 Home → Restaurant menus opens `/member/dining`, with Breakfast, Lunch and Dinner selectors and category links. The existing four bottom-navigation destinations remain unchanged. The restaurant's ordinary dinner menu is separate from the Starlight booking menu.
 
-The maintained source is the existing website:
+The server reads `lib/dining/snapshot.json`. The initial snapshot contains 26 breakfast entries, 27 lunch entries and 26 dinner entries, including drinks and sides where offered. Prices, variants, explicit vegetarian markers, seasonal restrictions, accompaniments and footer notes come from the restaurant’s published [breakfast](https://tbr.travel/breakfast-menu/), [lunch](https://tbr.travel/lunch-menu/) and [dinner](https://tbr.travel/dinner-menu/) menus. Listing an item means it is offered subject to its published notes. Set its available flag to false to show “Currently unavailable.”
 
-- https://tbr.travel/breakfast-menu/
-- https://tbr.travel/lunch-menu/
-- https://tbr.travel/dinner-menu/
+**Interim updates.** Restaurant staff continue to approve changes once through the existing website workflow. Until both clients share the CMS, the Club maintainer refreshes the snapshot from the approved publication, reviews the item and price differences, and runs the dining test before releasing it. The snapshot can lag that release.
 
-A server-only Cheerio parser extracts text from the known menu containers. It includes dish descriptions, explicit vegetarian markers, price variants, beverages, individual/bulk sides, seasonal information, accompaniment notes, allergy wording and the restaurant's pricing note. It never renders website HTML/CSS/scripts and never infers dietary eligibility from a dish name. The published Primavera shrimp description remains unchanged pending the team's confirmation.
-
-Only the three allowlisted source URLs can be fetched. Valid parsed results are cached for 15 minutes; the cache does not add requests to Home rendering. Source failures retain the last successful cached menu for up to a day. Older cached data triggers an awaited fresh fetch. When current data cannot be verified, the page offers the original menu website rather than inventing prices or rendering an empty menu. Source requests have a six-second timeout. No ordering or payment flow is added.
-
-Live-source verification on 15 November 2026 found 26 breakfast items including drinks/sides, 27 lunch items including sides and 26 dinner items, with all published price options preserved. Menu prices remain the restaurant's published prices; membership discounts are not silently applied to them.
+**CMS handoff.** The [website redesign brief](https://app.notion.com/p/3ea839512ddb817d8807e7eb0ef52098) proposes Menu, Menu Section and Menu Item records, including currency, dietary notes, ordering and availability. Once the website team confirms the published dataset and read contract, have both clients consume those records. Map the published projection to RestaurantMenu in the server adapter, verify all three meals against the snapshot, then retire the manual refresh. Keep preview credentials and drafts outside the member client.
 
 ## Typography
 
@@ -28,4 +22,4 @@ Archivo remains the production typeface throughout the app, with a lighter welco
 
 ## Validation
 
-Tests cover Home order and member-type behavior, menu parsing across different item/sides formats, explicit diet markers, multiple prices, seasonal notes, source-layout failures, stale/unavailable source handling, allowlisted meal selection, and ownership/time/status filters on Home updates. Existing access, booking, reward, card, staff and payment checks continue to run. No account, points, payment or booking data is mutated by this change. Real-phone visual review remains manual.
+Tests cover Home order and member-type behavior, native menu page rendering, prices, published notes, member access and allowlisted meal selection, and ownership/time/status filters on Home updates. Existing access, booking, reward, card, staff and payment checks continue to run. No account, points, payment or booking data is mutated by this change. Real-phone visual review remains manual.

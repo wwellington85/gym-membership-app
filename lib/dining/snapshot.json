@@ -1,0 +1,1163 @@
+{
+  "breakfast": {
+    "meal": "breakfast",
+    "sections": [
+      {
+        "id": "menu-section-1",
+        "title": "Jamaican Breakfast & Island Favourites",
+        "items": [
+          {
+            "name": "Ackee & Saltfish",
+            "prices": [
+              {
+                "amount": "$14",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Traditional Jamaican breakfast served with boiled yam, dumplings, boiled banana and fried plantains.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Salt Mackerel",
+            "prices": [
+              {
+                "amount": "$10",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Sautéed mackerel with tomatoes, onions and sweet peppers, served with sweet potato, callaloo and boiled ripe plantain.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fresh Steamed Callaloo",
+            "prices": [
+              {
+                "amount": "$7",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Local callaloo sautéed with tomatoes, onions and sweet peppers, served with fried breadfruit and plantain.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "The American Local",
+            "prices": [
+              {
+                "amount": "$14",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Ackee and saltfish with French toast. A delectable pairing of Jamaica's national dish with an American classic.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-2",
+        "title": "Breakfast Classics",
+        "items": [
+          {
+            "name": "Fresh Fruit",
+            "prices": [
+              {
+                "amount": "$5",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "A selection of pineapple, banana and papaya.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Oatmeal",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Chef's choice of traditional oatmeal, cornmeal or banana oatmeal.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Eggs Your Way",
+            "prices": [
+              {
+                "amount": "$6",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Eggs prepared any style, served with toast.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "French Toast & Eggs",
+            "prices": [
+              {
+                "amount": "$9",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "French toast and eggs.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Pancakes & Scrambled Eggs",
+            "prices": [
+              {
+                "amount": "$9",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Pancakes served with scrambled eggs.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-3",
+        "title": "Omelettes",
+        "items": [
+          {
+            "name": "Cheese Omelette",
+            "prices": [
+              {
+                "amount": "$6",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "A classic cheese omelette.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Ham & Cheese Omelette",
+            "prices": [
+              {
+                "amount": "$9",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Ham and cheese omelette.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Full House",
+            "prices": [
+              {
+                "amount": "$10",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Bacon, ham, tomato, sweet pepper, onion and cheddar cheese.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Vegetarian",
+            "prices": [
+              {
+                "amount": "$8",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Tomato, sweet pepper, onion and mushroom.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Spanish",
+            "prices": [
+              {
+                "amount": "$7",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Tomato, sweet pepper, onion and cheddar cheese.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Travellers Special",
+            "prices": [
+              {
+                "amount": "$9",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Chicken franks, tomato, sweet pepper, onion and cheese.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-4",
+        "title": "Beverages",
+        "items": [
+          {
+            "name": "Fresh Juice",
+            "prices": [
+              {
+                "amount": "$3",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Pineapple, Orange or Guava Pineapple.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Coffee or Tea",
+            "prices": [
+              {
+                "amount": "$3",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-sides",
+        "title": "Something on the Side",
+        "items": [
+          {
+            "name": "Fried Dumplings",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Ham or Bacon",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$5",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fried Bammy",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Breadfruit",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "French Toast",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Pancakes",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$6",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Waffles",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$6",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Sausage",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$5",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Chocolate Chip Pancakes",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$8",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": "A little extra to complete your breakfast."
+      }
+    ],
+    "allergyNote": "Please inform your server of any food allergies or dietary restrictions.",
+    "priceNote": "All prices are quoted in USD and subject to 10% sales tax. Gratuity not included."
+  },
+  "lunch": {
+    "meal": "lunch",
+    "sections": [
+      {
+        "id": "menu-section-1",
+        "title": "Salads",
+        "items": [
+          {
+            "name": "Garden Salad",
+            "prices": [
+              {
+                "amount": "$8",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Chopped lettuce with tomato wedges, cucumber slices and shredded carrots.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Jerked Chicken Salad",
+            "prices": [
+              {
+                "amount": "$12",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Oven-baked jerked chicken on a bed of lettuce with tomatoes and onions.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-2",
+        "title": "Sandwiches & Wraps",
+        "items": [
+          {
+            "name": "Grilled Ham and Cheese Sandwich",
+            "prices": [
+              {
+                "amount": "$12",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Classic ham and cheddar cheese sandwich, grilled with your choice of white or whole wheat toast.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Tuna Wrap / Tuna Sandwich",
+            "prices": [
+              {
+                "amount": "$11",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Tuna mixed with mayonnaise and wrapped in a flour tortilla or served on white toasted bread.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Our Farmers Club Sandwich",
+            "prices": [
+              {
+                "amount": "$14",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Grilled chicken breast with fried eggs, bacon, lettuce, tomato and mayonnaise on your choice of white or wheat toast.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fish Wrap",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Breaded snapper fillet, fried and served with lettuce in a flour tortilla.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Chicken Wrap",
+            "prices": [
+              {
+                "amount": "$14",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Oven-baked jerk chicken with lettuce and tomato, wrapped in a flour tortilla.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "BLT Wrap",
+            "prices": [
+              {
+                "amount": "$12",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Fried bacon with lettuce, tomato and mayonnaise in a tortilla wrap.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-3",
+        "title": "Burgers",
+        "items": [
+          {
+            "name": "Beef / Cheese Burger",
+            "prices": [
+              {
+                "amount": "$13",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Traditional grilled beef patty served with lettuce, tomato, mayonnaise and onions on a toasted bun.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fish Burger",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Breaded snapper fillet, fried and served with cheddar cheese, lettuce, tomato, mayonnaise and onions on a toasted bun.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Chicken Burger",
+            "prices": [
+              {
+                "amount": "$14",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Tender grilled chicken breast served with lettuce, tomato, mayonnaise and onions on a toasted bun.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-4",
+        "title": "House Specialties",
+        "items": [
+          {
+            "name": "Fish Fingers",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Local snapper fillet, breaded and deep-fried, served with tartar sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Wellington Wings with Fries",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Deep-fried wings tossed in your choice of BBQ, Buffalo or Sweet and Sour sauce. Served with fries.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Crispy Chicken Tenders",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Strips of chicken, battered and deep-fried until crispy.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Coconut Shrimp",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Jumbo shrimp coated in coconut flakes, deep-fried and served with tartar sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Chicken Quesadilla",
+            "prices": [
+              {
+                "amount": "$12",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Grilled chicken breast with onion, tomato, bell peppers and cheese, served in a flour tortilla.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Jerk Chicken",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Oven-baked chicken marinated in traditional Jamaican jerk spices.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Grilled Chicken",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Grilled chicken breast served with your choice of side.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fried Chicken",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Chicken breast, battered and deep-fried, served with your choice of side.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-5",
+        "title": "Pasta",
+        "items": [
+          {
+            "name": "Jerk Chicken Alfredo",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Slices of grilled jerk chicken served over linguine pasta in a rich cream sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Rasta Pasta",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Fettuccine in a rich tomato sauce with ackee, callaloo, julienne carrots and zucchini.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-sides",
+        "title": "Something on the Side",
+        "items": [
+          {
+            "name": "Onion Rings",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": "each"
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Coleslaw",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": "each"
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Green Salad",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": "each"
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fried Plantain",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": "each"
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "French Fries",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": "each"
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Rice & Peas",
+            "description": "",
+            "prices": [
+              {
+                "amount": "$4",
+                "label": "each"
+              }
+            ],
+            "vegetarian": false,
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      }
+    ],
+    "allergyNote": "Please inform your server of any food allergies or dietary restrictions.",
+    "priceNote": "All prices are quoted in USD and subject to 10% sales tax. Gratuity not included."
+  },
+  "dinner": {
+    "meal": "dinner",
+    "sections": [
+      {
+        "id": "menu-section-1",
+        "title": "Appetizers",
+        "items": [
+          {
+            "name": "Garlic Bread",
+            "prices": [
+              {
+                "amount": "$5",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Toasted bread topped with garlic, butter and herbs.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Coconut Shrimp",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Crispy coconut-crusted shrimp fried to golden perfection, served with a creamy tartar sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Bruschetta",
+            "prices": [
+              {
+                "amount": "$7",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Diced tomatoes with olive oil, garlic and fresh basil on toasted bread.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Lobster Cake",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Made with premium lobster meat, gently seasoned and pan-seared, served with a creamy lemon sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Island Honey Garlic Chicken Wings",
+            "prices": [
+              {
+                "amount": "$14",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Golden fried wings glazed in honey garlic sauce with thyme, ginger and mild Scotch bonnet peppers.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Chicken Quesadilla Negril Style",
+            "prices": [
+              {
+                "amount": "$12",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Julienne chicken breast, vegetables and cheese served in a flour tortilla.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-2",
+        "title": "Soups & Salads",
+        "items": [
+          {
+            "name": "Soup of the Day",
+            "prices": [
+              {
+                "amount": "$6",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Ask your server about today's freshly prepared soup.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fresh Garden Salad",
+            "prices": [
+              {
+                "amount": "$8",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Fresh chopped vegetables with cucumber and tomatoes on a bed of lettuce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Caesar Salad",
+            "prices": [
+              {
+                "amount": "$8",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Romaine lettuce topped with croutons and Caesar dressing.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Tomato & Mozzarella Salad",
+            "prices": [
+              {
+                "amount": "$8",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Slices of mozzarella and tomato with fresh basil and a balsamic glaze.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-3",
+        "title": "Pasta",
+        "items": [
+          {
+            "name": "West Indies Seafood Linguine",
+            "prices": [
+              {
+                "amount": "$25",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Tender shrimp and seasonal lobster with herbs and a splash of Appleton rum, coconut milk, curry, ginger and lemongrass accents.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Penne Pasta Primavera",
+            "prices": [
+              {
+                "amount": "$22",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Shrimp sautéed in olive oil and garlic in a rich sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Spaghetti Bolognese",
+            "prices": [
+              {
+                "amount": "$20",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Spaghetti in a rich tomato sauce with ground beef.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fettuccine Alfredo",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": "Chicken"
+              },
+              {
+                "amount": "$22",
+                "label": "Shrimp"
+              }
+            ],
+            "vegetarian": false,
+            "description": "An old favourite in a rich, creamy Alfredo sauce. Available with chicken or shrimp.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": ""
+      },
+      {
+        "id": "menu-section-4",
+        "title": "Entrées",
+        "items": [
+          {
+            "name": "Curried Chicken",
+            "prices": [
+              {
+                "amount": "$15",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Julienne chicken in a coconut curry sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Chicken Cordon Bleu",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Chicken breast stuffed with ham and cheese, breaded and deep-fried, served with a creamy sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Jerk Chicken",
+            "prices": [
+              {
+                "amount": "$18",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Traditional jerk chicken seasoned with Caribbean spices.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Fresh Local Snapper",
+            "prices": [
+              {
+                "amount": "$22",
+                "label": "Fillet"
+              },
+              {
+                "amount": "$26",
+                "label": "Whole"
+              }
+            ],
+            "vegetarian": false,
+            "description": "Fresh from our local fishermen. Your choice of pan-fried, steamed, grilled or spicy escovitch. Available whole or as a fillet.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Grilled Salmon",
+            "prices": [
+              {
+                "amount": "$26",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Grilled salmon served with a beurre blanc sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Jumbo Garlic Shrimp",
+            "prices": [
+              {
+                "amount": "$25",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Jumbo shrimp pan-fried in garlic, olive oil and herbs.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Grilled Lobster",
+            "prices": [
+              {
+                "amount": "$34",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Fresh grilled lobster served with a garlic butter sauce.",
+            "note": "Seasonal: July 2 – March 31",
+            "available": true
+          },
+          {
+            "name": "Coconut Jumbo Shrimp",
+            "prices": [
+              {
+                "amount": "$25",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Spicy jumbo shrimp coated with coconut flakes, deep-fried and served with tartar sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "New York Sirloin au Jus",
+            "prices": [
+              {
+                "amount": "$34",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Sirloin beef cooked in a savoury sauce of Worcestershire, vinegar, sugar and garlic.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Oriental Stir Fry",
+            "prices": [
+              {
+                "amount": "$16",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Assorted vegetables prepared with sesame oil and oyster sauce.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Vegetable Kebabs",
+            "prices": [
+              {
+                "amount": "$12",
+                "label": ""
+              }
+            ],
+            "vegetarian": true,
+            "description": "Grilled vegetables served on a skewer with white rice or potatoes.",
+            "note": "",
+            "available": true
+          },
+          {
+            "name": "Oxtail",
+            "prices": [
+              {
+                "amount": "$34",
+                "label": ""
+              }
+            ],
+            "vegetarian": false,
+            "description": "Slow-cooked oxtail with butter beans and fresh spices.",
+            "note": "",
+            "available": true
+          }
+        ],
+        "note": "Served with Your Choice of Sides All entrées are served with steamed vegetables and your choice of mashed potatoes, white rice, rice & peas, additional steamed vegetables or French fries."
+      }
+    ],
+    "allergyNote": "Please inform your server of any food allergies or dietary restrictions.",
+    "priceNote": "All prices are quoted in USD and subject to 10% sales tax. Gratuity not included."
+  }
+}
