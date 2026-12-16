@@ -29,102 +29,78 @@ function load(path, imports = {}, globals = {}) {
   );
   return exports;
 }
-const menu = load("lib/dining/menu.ts", {
-  "cheerio/slim": require("cheerio/slim"),
+const menu = load("lib/dining/menu.ts");
+const snapshot = require("../lib/dining/snapshot.json");
+const loader = load("lib/dining/server.ts", {
+  "./snapshot.json": { default: snapshot },
 });
-const footer =
-  '<footer class="footer"><p class="allergy">Please tell your server about allergies.</p><p>All prices are quoted in USD and subject to 10% sales tax. Gratuity not included.</p></footer>';
-const section = (items) =>
-  `<section class="section"><h3 class="section-title">Test dishes</h3>${items}</section>`;
-test("menus preserve explicit diet markers, price choices and seasonal notes without inferring dietary claims", () => {
-  const html = `<div class="tbr-dinner">${section('<div class="item"><h4 class="item-name">Sample dish <span class="veg">V</span></h4><div class="price-options"><div><span class="price">$18</span><small>Chicken</small></div><div><span class="price">$22</span><small>Shrimp</small></div></div><p class="description">Published description.</p><span class="seasonal">Seasonal item</span></div><div class="item"><h4 class="item-name">Vegetable-named dish</h4><span class="price">$16</span><p class="description">Contains oyster sauce.</p></div>')}${footer}</div>`;
-  const result = menu.parseRestaurantMenu(html, "dinner");
-  const item = result.sections[0].items[0];
-  assert.equal(item.name, "Sample dish");
-  assert.equal(item.vegetarian, true);
-  assert.equal(item.prices[1].amount, "$22");
-  assert.equal(item.prices[1].label, "Shrimp");
-  assert.equal(item.note, "Seasonal item");
-  assert.equal(result.sections[0].items[1].vegetarian, false);
-  const { RestaurantMenuContent } = load(
-    "components/member/restaurant-menu.tsx",
-    { "react/jsx-runtime": require("react/jsx-runtime") },
-  );
-  const markup = renderToStaticMarkup(
-    React.createElement(RestaurantMenuContent, { menu: result }),
-  );
-  assert.match(markup, /10% sales tax/);
-  assert.match(markup, /Shrimp/);
-  assert.match(markup, /Vegetarian option/);
-  assert.doesNotMatch(markup, /Order now/);
+const jsx = require("react/jsx-runtime");
+const content = load("components/member/restaurant-menu.tsx", {
+  "react/jsx-runtime": jsx,
 });
-test("breakfast drinks and individually priced sides and lunch per-item sides are extracted", () => {
-  const breakfast = menu.parseRestaurantMenu(
-    `<div class="tbr-breakfast">${section('<div class="beverage-item"><h4 class="item-name">Test juice</h4><span class="price">$3</span><p class="beverage-options">Two choices</p></div>')}<section class="breakfast-sides"><div class="breakfast-side"><span class="breakfast-side-name">Test side</span><span class="breakfast-side-price">$4</span></div></section>${footer}</div>`,
-    "breakfast",
-  );
-  assert.equal(breakfast.sections[0].items[0].description, "Two choices");
-  assert.equal(breakfast.sections[1].items[0].prices[0].amount, "$4");
-  const lunch = menu.parseRestaurantMenu(
-    `<div class="tbr-lunch">${section('<div class="item"><h4 class="item-name">Sample lunch</h4><span class="price">$9</span></div>')}<section class="sides-panel"><div class="sides-price">$4 each</div><span class="side">First side</span><span class="side">Second side</span></section>${footer}</div>`,
-    "lunch",
-  );
-  assert.equal(lunch.sections[1].items.length, 2);
-  assert.equal(lunch.sections[1].items[1].prices[0].label, "each");
-});
-test("changed menu markup and missing prices fail safely instead of showing empty or invented prices", () => {
-  for (const html of [
-    "<p>Offline</p>",
-    `<div class="tbr-dinner">${section('<div class="item"><h4 class="item-name">Item without a price</h4></div>')}${footer}</div>`,
-  ])
-    assert.throws(
-      () => menu.parseRestaurantMenu(html, "dinner"),
-      /unavailable/,
+function diningPage(requireMember) {
+  return load("app/(member)/member/dining/page.tsx", {
+    "react/jsx-runtime": jsx,
+    "next/link": { default: "a" },
+    "next/image": { default: () => null },
+    "@/lib/access/server": { requireMember },
+    "@/lib/dining/menu": menu,
+    "@/lib/dining/server": loader,
+    "@/components/member/restaurant-menu": content,
+  }).default;
+}
+
+test("member dining renders each structured menu and its native tabs", async () => {
+  let checks = 0;
+  const page = diningPage(async () => checks++);
+  for (const meal of menu.meals) {
+    const data = loader.loadRestaurantMenu(meal);
+    const markup = renderToStaticMarkup(
+      await page({ searchParams: Promise.resolve({ meal }) }),
     );
-  assert.equal(menu.restaurantMeal("https://other.example/menu"), "breakfast");
-  assert.equal(
-    menu.menuSource(menu.restaurantMeal("../private")),
-    "https://tbr.travel/breakfast-menu/",
-  );
-});
-test("menu loader caches successful parsed results and falls back for unavailable or excessively stale data", async () => {
-  let options;
-  function server(cached) {
-    return load(
-      "lib/dining/server.ts",
-      {
-        "next/cache": {
-          unstable_cache: (callback, _key, config) => {
-            options = config;
-            return cached || callback;
-          },
-        },
-        "./menu": {
-          menuSource: menu.menuSource,
-          parseRestaurantMenu: () => ({ fetchedAt: new Date().toISOString() }),
-        },
-      },
-      {
-        fetch: async () => {
-          throw Error("offline");
-        },
-      },
+    const html = (text) =>
+      renderToStaticMarkup(React.createElement(React.Fragment, null, text));
+    assert.ok(markup.includes(html(data.priceNote)));
+    assert.ok(markup.includes(html(data.allergyNote)));
+    assert.ok(data.sections.length);
+    assert.equal(
+      new Set(data.sections.map((s) => s.id)).size,
+      data.sections.length,
     );
+    for (const section of data.sections) {
+      assert.ok(section.title.trim() && section.items.length);
+      for (const item of section.items) {
+        assert.ok(item.name.trim() && item.prices.length);
+        for (const value of [
+          item.name,
+          item.description,
+          item.note,
+          section.note,
+        ])
+          assert.ok(markup.includes(html(value)));
+        for (const price of item.prices) {
+          assert.match(price.amount, /^\$\d+(?:\.\d{1,2})?$/);
+          assert.ok(markup.includes(price.amount));
+          assert.ok(markup.includes(html(price.label)));
+        }
+      }
+    }
+    assert.ok(
+      markup.includes(`href="/member/dining?meal=${meal}" aria-current="page"`),
+    );
+    assert.ok(markup.includes("/member/experiences?kind=dinner"));
+    assert.doesNotMatch(markup, /https?:\/\/tbr\.travel/);
   }
-  assert.equal(await server().loadRestaurantMenu("dinner"), null);
-  assert.equal(options.revalidate, 900);
-  assert.equal(
-    await server(async () => ({
-      fetchedAt: "2000-01-01T00:00:00Z",
-    })).loadRestaurantMenu("dinner"),
-    null,
-  );
-  assert.ok(
-    await server(async () => ({
-      fetchedAt: new Date().toISOString(),
-    })).loadRestaurantMenu("dinner"),
+  assert.equal(checks, 3);
+  assert.equal(menu.restaurantMeal("../private"), "breakfast");
+  await assert.rejects(
+    diningPage(async () => {
+      throw Error("member required");
+    })({}),
+    /member required/,
   );
 });
+
 test("Home booking and gift updates are scoped to the signed-in member with status and cutoff filters", async () => {
   const calls = [];
   let failGift = false;
